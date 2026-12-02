@@ -175,8 +175,10 @@ function periodName(period) {
 }
 
 function liveLabel(game) {
-  const clock = game.time && game.time !== "Final" ? ` ${game.time}` : "";
-  return `${periodName(game.period)}${clock}`;
+  if (game.time && game.time !== "Final")
+    return `${game.time}`;
+  
+  return periodName(game.period);
 }
 
 function teamView(game, teamId) {
