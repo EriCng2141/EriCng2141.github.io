@@ -24,7 +24,6 @@ const cal = {
     monthSelect: document.getElementById("month-select"),
     prev: document.getElementById("prev-month"),
     next: document.getElementById("next-month"),
-    thisMonth: document.getElementById("this-month"),
     monthTitle: document.getElementById("month-title"),
     summary: document.getElementById("summary"),
     calendar: document.getElementById("calendar")
@@ -118,7 +117,7 @@ function syncControls() {
 
 function setControlsBusy(busy) {
   const els = cal.els;
-  [els.teamSelect, els.seasonSelect, els.monthSelect, els.thisMonth].forEach(el => { el.disabled = busy; });
+  [els.teamSelect, els.seasonSelect, els.monthSelect].forEach(el => { el.disabled = busy; });
   if (busy) { els.prev.disabled = true; els.next.disabled = true; }
 }
 
@@ -313,10 +312,6 @@ cal.els.monthSelect.addEventListener("change", () => {
 });
 cal.els.prev.addEventListener("click", () => shiftMonth(-1));
 cal.els.next.addEventListener("click", () => shiftMonth(1));
-cal.els.thisMonth.addEventListener("click", () => {
-  Object.assign(cal, currentMonthPeriod());
-  loadMonth();
-});
 document.querySelectorAll('input[name="location"]').forEach(radio =>
   radio.addEventListener("change", () => { cal.location = radio.value; rerenderCalendar(); }));
 document.querySelectorAll('input[name="result"]').forEach(radio =>
